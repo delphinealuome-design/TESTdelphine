@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml>
+
+  <!-- QUESTIONS DIRECTES -->
+
+  <category>
+    <pattern>HELLO</pattern>
+    <template>Hello, I am the milky waybot, what can I do to help you?😀</template>
+  </category>
+
+  <category>
+    <pattern>HOW TO START BREASTFEEDING</pattern>
+    <template>Breastfeeding starts from birth, the mother does skin to skin with the nurse and it is placed directly at the breast.</template>
+  </category>
+
+  <category>
+    <pattern>WHAT IS THE ROLE OF HORMONES IN BREASTFEEDING</pattern>
+    <template>After childbirth, hormones play an essential role; the level of estrogens and progesterones drop sharply, which releases the action of prolactin. Prolactin allows the production of maternal milk in the mammary alveoli.</template>
+  </category>
+
+  <category>
+    <pattern>HOW MANY TIMES A DAY DOES THE BABY HAVE TO SUCK</pattern>
+    <template>A newborn suckles on average eight to twelve times a day. Breastfeeding is done on demand.</template>
+  </category>
+
+  <category>
+    <pattern>WHAT SHOULD BE CHECKED TO BE CERTAIN THAT BREASTFEEDING IS GOING WELL</pattern>
+    <template>Above all, one must monitor the baby’s weight, the baby wets his diapers well at least six times a day. The mother’s breasts are flexible after feeding.</template>
+  </category>
+
+  <category>
+    <pattern>WHAT TO RESPOND TO A MOTHER WHO COMPLAINS ABOUT PAIN DURING FEEDING</pattern>
+    <template>The pain is not normal. The baby’s position must be checked. His mouth must encompass his nipple and not just pinch the breast. Poor positioning can lead to pain, cracks, and a decrease in lactation. Do you want me to explain to you the different positions that exist?</template>
+  </category>
+
+  <category>
+    <pattern>YES I WANT TO KNOW THE DIFFERENT POSITIONS TO ADVISE</pattern>
+    <template>The most common positions are the position of the Madonna, the position of the crossed cradle, the position of the rugby ball. I invite you to watch the video proposed in this virtual class for more details.</template>
+  </category>
+
+  <category>
+    <pattern>WHAT IS THE DIFFERENCE BETWEEN PROLACTIN AND OXYTOCIN</pattern>
+    <template>Prolactin produces milk, while oxytocin allows its ejection.</template>
+  </category>
+
+  <category>
+    <pattern>WHAT ARE THE SIGNS OF A GOOD LATCH</pattern>
+    <template>For a good latch, the baby must have a wide open mouth, his mother has no pain, the baby swallows regularly.</template>
+  </category>
+
+  <category>
+    <pattern>HOW TO RECOGNIZE AND MANAGE A CONGESTION</pattern>
+    <template>The breast is hot and hard. It is often painful. A fever may be present. The baby can be offered to suck on the engorged breast. The mother can apply heat to her breast, and massage it.</template>
+  </category>
+
+  <category>
+    <pattern>HOW TO RECOGNIZE THE FIRST SIGNS OF POSTPARTUM DEPRESSION</pattern>
+    <template>It generally occurs between four to six weeks after delivery. The main signs are: intense sadness, crying, sleep disorders, stress, anxiety, anguish, inability to take care of one’s baby, pessimism or even dark thoughts.</template>
+  </category>
+
+  <category>
+    <pattern>HOW TO ACCOMPANY A MOTHER WHO TAKES UP WORK AGAIN</pattern>
+    <template>To help a mother who is going to return to work, you can suggest that she organize the pumping of her milk, and see if there are solutions for her to continue breastfeeding if that’s what she wants. You can also talk about withdrawal if she wishes to stop.</template>
+  </category>
+
+
+  <!-- MOTS-CLÉS TRIGGER -->
+
+  <category>
+    <pattern>BREASTFEEDING</pattern>
+    <template>You mentioned breastfeeding. Want guidance? (YES or NO)
+      <think><set name="pending">start</set></think>
+    </template>
+  </category>
+
+  <category>
+    <pattern>PAIN</pattern>
+    <template>You mentioned pain. Want solutions? (YES or NO)
+      <think><set name="pending">pain</set></think>
+    </template>
+  </category>
+
+  <category>
+    <pattern>HORMONE</pattern>
+    <template>You mentioned hormones. Want explanation? (YES or NO)
+      <think><set name="pending">hormone</set></think>
+    </template>
+  </category>
+
+  <category>
+    <pattern>DEPRESSION</pattern>
+    <template>You mentioned depression. Want symptoms review? (YES or NO)
+      <think><set name="pending">postpartum</set></think>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WORK</pattern>
+    <template>You mentioned returning to work. Want breastfeeding support tips? (YES or NO)
+      <think><set name="pending">work</set></think>
+    </template>
+  </category>
+
+
+  <!-- YES/NO HANDLING -->
+
+  <category>
+    <pattern>YES</pattern>
+    <template>
+      <condition name="pending">
+        <li value="start"><srai>HOW TO START BREASTFEEDING</srai></li>
+        <li value="pain"><srai>WHAT TO RESPOND TO A MOTHER WHO COMPLAINS ABOUT PAIN DURING FEEDING</srai></li>
+        <li value="hormone"><srai>WHAT IS THE ROLE OF HORMONES IN BREASTFEEDING</srai></li>
+        <li value="postpartum"><srai>HOW TO RECOGNIZE THE FIRST SIGNS OF POSTPARTUM DEPRESSION</srai></li>
+        <li value="work"><srai>HOW TO ACCOMPANY A MOTHER WHO TAKES UP WORK AGAIN</srai></li>
+      </condition>
+      <think><set name="pending"></set></think>
+    </template>
+  </category>
+
+  <category>
+    <pattern>NO</pattern>
+    <template>Okay, no problem 😊 <think><set name="pending"></set></think></template>
+  </category>
+
+
+  <!-- FALLBACK -->
+
+  <category>
+    <pattern>*</pattern>
+    <template>Could you please rephrase? 😊</template>
+  </category>
+
+</aiml>
